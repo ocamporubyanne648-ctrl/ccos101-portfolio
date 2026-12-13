@@ -4,7 +4,7 @@
 
 *Reviewer:*  Jeremy Canaria
 
-*Site URL reviewed:* https://ocamporubyanne648-ctrl.github.io/ccs101-portfolio/
+*Site URL reviewed:* https://ocamporubyanne648-ctrl.github.io/ccos101-portfolio/
 
 ## Requirements Check (Yes / No / Partly, with a note)
 - Navigation: all six links work on every page, correct active link: Yes — All six pages (index.html, about.html, projects.html, domains.html, reflections.html, and contact.html) load properly and the active link matches the current page.
