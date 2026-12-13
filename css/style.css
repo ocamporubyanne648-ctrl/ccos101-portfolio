@@ -1,10 +1,13 @@
 :root {
-  --bg-page: #f8fafc;
-  --text-main: #1e293b;
-  --color-primary: #1d4ed8;
+  --bg-page: #fffbeb;
+  --text-main: #292524;
+  --color-primary: #8a5a00;
+  --color-accent: #facc15;
+  --color-tint: #fef3c7;
+  --color-muted: #57534e;
   --surface-card: #ffffff;
-  --border-subtle: #cbd5e1;
-  --radius-md: 8px;
+  --border-subtle: #e7d9a8;
+  --radius-md: 16px;
 }
 
 /* 1. Universal Box-Sizing & Margin Reset */
@@ -39,19 +42,25 @@ body {
 }
 
 .logo a {
-  font-size: 1.25rem;
+  font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--color-primary);
   text-decoration: none;
 }
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
   list-style: none;
-  gap: 1.5rem;
+  gap: 0.5rem;
 }
 
 .nav-links a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
   color: var(--text-main);
   text-decoration: none;
   font-weight: 500;
@@ -64,9 +73,8 @@ body {
 }
 
 .nav-links a.active {
-  color: var(--color-primary);
-  border-bottom: 2px solid var(--color-primary);
-  padding-bottom: 0.25rem;
+  background-color: var(--color-accent);
+  color: var(--text-main);
 }
 
 /* 4. Main Container & Hero */
@@ -80,20 +88,42 @@ body {
 
 .hero-section {
   margin-bottom: 2.5rem;
-  text-align: center;
+  padding: 2rem 0 1rem;
+  text-align: left;
 }
 
 .hero-section h1 {
-  font-size: 2.2rem;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.15;
   color: var(--text-main);
   margin-bottom: 0.75rem;
 }
 
+.eyebrow {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.accent {
+  color: var(--color-primary);
+}
+
 .subtitle {
   font-size: 1.1rem;
-  color: var(--text-main);
+  color: var(--color-muted);
   margin-bottom: 1rem;
-  font-weight: 500;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }
 
 /* 5. Cards & Buttons */
@@ -105,7 +135,7 @@ body {
 }
 
 .card {
-  flex: 1 1 calc(33.33% - 1.5rem);
+  flex: 1 1 calc(33.333% - 1.5rem);
   min-width: 0;
   background-color: var(--surface-card);
   border: 1px solid var(--border-subtle);
@@ -136,14 +166,26 @@ body {
 
 .btn {
   display: inline-block;
-  color: var(--color-primary);
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
+  transition: background-color 0.2s ease;
 }
 
 .btn:hover {
   text-decoration: underline;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--text-main);
+}
+
+.btn-secondary {
+  background-color: var(--color-tint);
+  color: var(--text-main);
 }
 
 /* 6. Sections, Images & Accessibility */
@@ -215,10 +257,6 @@ figcaption {
   color: var(--text-main);
 }
 
-.card {
-  min-width: 0;
-}
-
 pre {
   margin-bottom: 1rem;
   padding: 1rem;
@@ -261,6 +299,7 @@ td {
   color: var(--text-main);
 }
 
+
 thead th {
   background-color: var(--bg-page);
   color: var(--color-primary);
@@ -297,6 +336,41 @@ thead th {
   margin-bottom: 0;
 }
 
+.profile-figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-photo {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 6px solid var(--surface-card);
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(41, 37, 36, 0.12);
+}
+
+dl {
+  margin-top: 1.5rem;
+}
+
+dt {
+  padding: 1rem 1.25rem 0;
+  border-radius: 12px 12px 0 0;
+  background-color: var(--color-tint);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+dd {
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 1.25rem 1rem;
+  border-radius: 0 0 12px 12px;
+  background-color: var(--color-tint);
+  font-size: 1.05rem;
+}
+
 .contact-layout {
   display: flex;
   gap: 1.5rem;
@@ -319,6 +393,13 @@ thead th {
   font: inherit;
   color: var(--text-main);
   background-color: var(--surface-card);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
 }
 
 .contact-form button {
@@ -390,6 +471,7 @@ thead th {
   }
 
   .card,
+  .btn,
   .nav-links a {
     transition: none;
   }
